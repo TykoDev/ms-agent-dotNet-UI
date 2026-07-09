@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="980" height="620" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="30" y="42" font-size="20" font-weight="600" fill="#0f172a">NetAgentDevUI — Architecture</text>
+  <text x="30" y="64" font-size="12" fill="#64748b">Local development UI for the Microsoft Agents Framework (.NET 10 · Vue 3)</text>
+
+  <!-- Browser / Frontend -->
+  <rect x="30" y="95" width="250" height="200" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="155" y="120" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="middle">Browser — Frontend SPA :5173</text>
+  <text x="155" y="138" font-size="11" fill="#475569" text-anchor="middle">Vue 3 · Vite 8 · Pinia · Tailwind 4</text>
+  <rect x="50" y="150" width="100" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="100" y="169" font-size="11" fill="#1e293b" text-anchor="middle">Playground</text>
+  <rect x="160" y="150" width="100" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="210" y="169" font-size="11" fill="#1e293b" text-anchor="middle">Workflows</text>
+  <rect x="50" y="188" width="100" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="100" y="207" font-size="11" fill="#1e293b" text-anchor="middle">Agents · Tools</text>
+  <rect x="160" y="188" width="100" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="210" y="207" font-size="11" fill="#1e293b" text-anchor="middle">Settings</text>
+  <rect x="50" y="226" width="210" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="155" y="245" font-size="11" fill="#1e293b" text-anchor="middle">api.service.js · Pinia stores</text>
+  <text x="155" y="280" font-size="10" fill="#64748b" text-anchor="middle">VITE_API_BASE → http://localhost:5158</text>
+
+  <!-- Backend -->
+  <rect x="360" y="95" width="330" height="440" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="525" y="120" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">Backend — ASP.NET Core :5158</text>
+  <text x="525" y="138" font-size="11" fill="#475569" text-anchor="middle">NetAgentDevUI.Backend (net10.0)</text>
+
+  <rect x="380" y="150" width="140" height="46" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="450" y="169" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">REST Controllers</text>
+  <text x="450" y="184" font-size="10" fill="#64748b" text-anchor="middle">/api/* (7 controllers)</text>
+
+  <rect x="530" y="150" width="140" height="46" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="600" y="169" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">ChatHub (SignalR)</text>
+  <text x="600" y="184" font-size="10" fill="#64748b" text-anchor="middle">/chathub · groups by convId</text>
+
+  <rect x="380" y="212" width="290" height="66" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="525" y="231" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">AgentExecutionService → IAgentRuntime</text>
+  <text x="525" y="247" font-size="10" fill="#64748b" text-anchor="middle">MafAgentRuntime — Microsoft Agent Framework (AzureAI:Enabled=true)</text>
+  <text x="525" y="261" font-size="10" fill="#64748b" text-anchor="middle">StubAgentRuntime (default — setup guidance)</text>
+
+  <rect x="380" y="294" width="290" height="96" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="525" y="313" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">ToolRouter → IToolExecutor</text>
+  <text x="525" y="330" font-size="10" fill="#64748b" text-anchor="middle">search · knowledge-base · run_workflow · format_web_results</text>
+  <text x="525" y="345" font-size="10" fill="#64748b" text-anchor="middle">ConfigurableWebSearchProvider (single | parallel)</text>
+  <text x="525" y="360" font-size="10" fill="#64748b" text-anchor="middle">SimpleWorkflowRunner (search → fetch → KB)</text>
+  <text x="525" y="378" font-size="10" fill="#94a3b8" text-anchor="middle">ExecutorConfigService · ToolStateService</text>
+
+  <rect x="380" y="406" width="140" height="52" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="450" y="425" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">AgentRegistry</text>
+  <text x="450" y="440" font-size="10" fill="#64748b" text-anchor="middle">in-memory · seeded</text>
+
+  <rect x="530" y="406" width="140" height="52" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="600" y="425" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">WorkflowCatalog</text>
+  <text x="600" y="440" font-size="10" fill="#64748b" text-anchor="middle">file-backed</text>
+
+  <text x="525" y="485" font-size="10" fill="#64748b" text-anchor="middle">EnvironmentSnapshotService (masked secrets)</text>
+  <text x="525" y="502" font-size="10" fill="#94a3b8" text-anchor="middle">OpenTelemetry tracing (no exporter) · CORS “DevCors” → :5173</text>
+  <text x="525" y="522" font-size="10" fill="#dc2626" text-anchor="middle">No auth · HTTP only · localhost by design</text>
+
+  <!-- Disk -->
+  <rect x="740" y="430" width="210" height="70" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="845" y="455" font-size="12" font-weight="600" fill="#854d0e" text-anchor="middle">samples/workflows/</text>
+  <text x="845" y="472" font-size="10" fill="#713f12" text-anchor="middle">catalog.json · definitions/ · diagrams/</text>
+  <text x="845" y="487" font-size="10" fill="#713f12" text-anchor="middle">(only disk writes)</text>
+
+  <!-- External services -->
+  <rect x="740" y="95" width="210" height="300" rx="10" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="845" y="120" font-size="13" font-weight="600" fill="#be185d" text-anchor="middle">External Services</text>
+  <rect x="760" y="140" width="170" height="56" rx="6" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="845" y="160" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">Azure AI</text>
+  <text x="845" y="176" font-size="10" fill="#64748b" text-anchor="middle">Azure OpenAI / Foundry</text>
+  <text x="845" y="189" font-size="10" fill="#64748b" text-anchor="middle">IChatClient (streaming)</text>
+  <rect x="760" y="210" width="170" height="52" rx="6" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="845" y="230" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">Web Search</text>
+  <text x="845" y="246" font-size="10" fill="#64748b" text-anchor="middle">Brave · Bing</text>
+  <rect x="760" y="276" width="170" height="52" rx="6" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="845" y="296" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">Azure AI Search</text>
+  <text x="845" y="312" font-size="10" fill="#64748b" text-anchor="middle">knowledge base index</text>
+  <text x="845" y="352" font-size="10" fill="#94a3b8" text-anchor="middle">keys via env vars:</text>
+  <text x="845" y="367" font-size="10" fill="#94a3b8" text-anchor="middle">AZUREAI__APIKEY · SEARCH__*__APIKEY</text>
+  <text x="845" y="382" font-size="10" fill="#94a3b8" text-anchor="middle">KNOWLEDGEBASE__…__APIKEY</text>
+
+  <!-- CLI -->
+  <rect x="30" y="430" width="250" height="70" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="155" y="455" font-size="12" font-weight="600" fill="#6d28d9" text-anchor="middle">AgentQuickstartCli (.NET console)</text>
+  <text x="155" y="472" font-size="10" fill="#64748b" text-anchor="middle">Microsoft.Agents.AI quickstart — standalone,</text>
+  <text x="155" y="487" font-size="10" fill="#64748b" text-anchor="middle">no network, shares no code with the backend</text>
+
+  <!-- edges -->
+  <line x1="280" y1="165" x2="380" y2="171" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="330" y="158" font-size="10" fill="#475569" text-anchor="middle">REST (fetch)</text>
+  <line x1="280" y1="205" x2="530" y2="182" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="372" y="205" font-size="10" fill="#475569" text-anchor="middle">WebSocket · ReceiveMessageUpdate</text>
+  <line x1="670" y1="240" x2="760" y2="170" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="670" y1="330" x2="760" y2="238" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="670" y1="345" x2="760" y2="300" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="670" y1="435" x2="740" y2="450" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="705" y="430" font-size="10" fill="#475569" text-anchor="middle">read/write</text>
+</svg>

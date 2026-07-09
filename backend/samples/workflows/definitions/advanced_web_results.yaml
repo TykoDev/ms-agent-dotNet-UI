@@ -1,0 +1,89 @@
+# Advanced Web Results workflow
+# search -> rank -> dedupe -> fetch/quote -> summarize
+
+version: 1
+id: workflow_advanced_web_results
+name: Advanced Web Results
+variables:
+  maxResults: 8
+  fetchTop: 4
+  snippetChars: 220
+
+steps:
+  - id: search
+    uses: tool:search
+    with:
+      query: ${inputs.query}
+      topK: ${variables.maxResults}
+
+  - id: rank
+    run: |
+      // heuristic rank by presence of known domains and title length
+      const prefer = ["netflix.com", "tudum", "whats-on-netflix.com", "time.com", "forbes.com"];
+      const results = inputs.search.results || [];
+      function score(item){
+        const url = (item.Url || item.url || '').toLowerCase();
+        let s = 0;
+        for (const d of prefer){ if (url.includes(d)) s += 2; }
+        const title = (item.Title || item.title || '').trim();
+        if (title.length > 0 && title.length < 120) s += 1;
+        return s;
+      }
+      return { results: results.slice().sort((a,b)=>score(b)-score(a)) };
+
+  - id: dedupe
+    run: |
+      const src = inputs.rank.results || [];
+      const seen = new Set();
+      const uniq = [];
+      for (const it of src){
+        const url = it.Url || it.url; if (!url) continue;
+        const key = url.split('#')[0];
+        if (seen.has(key)) continue; seen.add(key); uniq.push(it);
+      }
+      return { results: uniq };
+
+  - id: fetch
+    foreach: ${inputs.dedupe.results.slice(0, variables.fetchTop)}
+    uses: http:get
+    with:
+      url: ${item.Url || item.url}
+      timeout: 10s
+
+  - id: quote
+    run: |
+      const pages = inputs.fetch.items || [];
+      const out = [];
+      for (const p of pages){
+        const url = p.request?.url || '';
+        const body = (p.response?.body || '').toString();
+        const text = body.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<[^>]+>/g,' ');
+        out.push({ url, quote: text.length > variables.snippetChars ? text.substring(0, variables.snippetChars) + '...' : text });
+      }
+      return { quotes: out };
+
+  - id: format
+    uses: tool:format_web_results
+    with:
+      results: ${inputs.dedupe.results}
+      max: 5
+
+  - id: summarize
+    uses: model:chat
+    with:
+      system: |
+        You are a helpful research assistant. Using the formatted sources, write a short summary (3-5 sentences) and include 2-3 inline citations as [n] referencing the sources below.
+      user: |
+        Topic: ${inputs.query}
+
+        ${inputs.format.markdown}
+
+        If needed, optionally include quotes from the fetched pages:
+        ${JSON.stringify(inputs.quote.quotes)}
+
+outputs:
+  packet:
+    query: ${inputs.query}
+    formatted: ${inputs.format.markdown}
+    quotes: ${inputs.quote.quotes}
+    summary: ${inputs.summarize.text}

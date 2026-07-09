@@ -1,0 +1,104 @@
+{
+  "templates": [
+    {
+      "id": "workflow_agents_quickstart",
+      "name": "Agents Quickstart",
+      "description": "Demonstrates planning and executing a two-agent pipeline in .NET.",
+      "category": "dotnet/Agents",
+      "definitionPath": "definitions/workflow_agents_quickstart.cs",
+      "definitionType": "csharp",
+      "diagramPath": "diagrams/workflow_agents_quickstart.mmd",
+      "diagramType": "mermaid",
+      "tags": [
+        "dotnet",
+        "agents"
+      ]
+    },
+    {
+      "id": "workflow_checkpoint_resumer",
+      "name": "Checkpoint Resumer",
+      "description": "Persists progress and resumes long-running operations.",
+      "category": "dotnet/Checkpoint",
+      "definitionPath": "definitions/dotnet_checkpoint_resumer.cs",
+      "definitionType": "csharp",
+      "diagramPath": "diagrams/dotnet_checkpoint_resumer.mmd",
+      "diagramType": "mermaid",
+      "tags": [
+        "checkpoint",
+        "resilience"
+      ]
+    },
+    {
+      "id": "workflow_concurrent_fanout",
+      "name": "Concurrent Fan-out",
+      "description": "Executes multiple tasks in parallel and aggregates outputs.",
+      "category": "dotnet/Concurrent",
+      "definitionPath": "definitions/dotnet_concurrent_fanout.cs",
+      "definitionType": "csharp",
+      "diagramPath": "diagrams/dotnet_concurrent_fanout.mmd",
+      "diagramType": "mermaid",
+      "tags": [
+        "parallel",
+        "performance"
+      ]
+    },
+    {
+      "id": "workflow_mathchat",
+      "name": "Math Chat Tutor",
+      "description": "Combines interpretation, calculator tooling, and explanation for math questions.",
+      "category": "yaml/Analytics",
+      "definitionPath": "definitions/mathchat.yaml",
+      "definitionType": "yaml",
+      "diagramPath": "diagrams/mathchat.mmd",
+      "diagramType": "mermaid",
+      "tags": [
+        "calculator",
+        "teaching"
+      ]
+    },
+    {
+      "id": "workflow_marketing",
+      "name": "Marketing Copy Flow",
+      "description": "Sequential agents generate and refine product marketing copy.",
+      "category": "yaml/Marketing",
+      "definitionPath": "definitions/workflow_marketing.yaml",
+      "definitionType": "yaml",
+      "diagramPath": "diagrams/workflow_marketing.mmd",
+      "diagramType": "mermaid",
+      "tags": [
+        "copy",
+        "sequential",
+        "editor"
+      ]
+    },
+    {
+      "id": "workflow_humanintheloop",
+      "name": "Human In The Loop Escalation",
+      "description": "Requests human approval before delegating actions to automation.",
+      "category": "yaml/Operations",
+      "definitionPath": "definitions/humanintheloop.yaml",
+      "definitionType": "yaml",
+      "diagramPath": "diagrams/humanintheloop.mmd",
+      "diagramType": "mermaid",
+      "tags": [
+        "approvals",
+        "governance"
+      ]
+    },
+    {
+      "id": "workflow_deepresearch",
+      "name": "Deep Research Orchestrator",
+      "description": "Coordinates analyst, researcher, and coder agents to answer complex prompts.",
+      "category": "yaml/Research",
+      "definitionPath": "definitions/deepresearch.yaml",
+      "definitionType": "yaml",
+      "diagramPath": "diagrams/deepresearch.mmd",
+      "diagramType": "mermaid",
+      "tags": [
+        "multi-agent",
+        "planning",
+        "azure-agent"
+      ]
+    }
+  ]
+}

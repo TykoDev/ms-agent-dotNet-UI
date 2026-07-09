@@ -1,0 +1,10 @@
+graph TD
+  A[Start] --> B[search]
+  B --> C[rank]
+  C --> D[dedupe]
+  D --> E[fetch]
+  E --> F[quote]
+  D --> G[format]
+  F --> H[summarize]
+  G --> H
+  H --> I[End]

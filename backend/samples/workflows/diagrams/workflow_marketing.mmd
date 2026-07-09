@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant User
+  participant Analyst
+  participant Writer
+  participant Editor
+
+  User->>Analyst: Provide product description
+  Analyst-->>Writer: Extract features, audience, USPs
+  Writer-->>Editor: Draft marketing copy
+  Editor-->>User: Final polished copy

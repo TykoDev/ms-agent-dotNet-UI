@@ -1,0 +1,10 @@
+flowchart TD
+  Start((Message Received)) --> Check{Contains "deploy"?}
+  Check -- No --> AutoAck[Log and acknowledge]
+  Check -- Yes --> Notify[Notify reviewer]
+  Notify --> Approval[Request approval]
+  Approval -- Approved --> Execute[Invoke deployment agent]
+  Approval -- Rejected --> RejectNotice[Inform requester]
+  AutoAck --> End((Done))
+  Execute --> End
+  RejectNotice --> End

@@ -1,0 +1,46 @@
+# Human in the loop workflow requiring approval before execution
+kind: Workflow
+metadata:
+  title: Human In The Loop Escalation
+  owner: review-team
+trigger:
+  kind: OnConversationUpdate
+  id: workflow_humanintheloop
+  actions:
+    - kind: ConditionGroup
+      id: requires_approval
+      conditions:
+        - id: check_criticality
+          displayName: High impact
+          condition: =Contains(ToLower(System.LastMessage.Text), "deploy")
+          actions:
+            - kind: SendActivity
+              id: notify_reviewer
+              activity: "Routing to reviewer for approval."
+            - kind: RequestApproval
+              id: approval
+              approvers:
+                - =Env.APPROVER_PRIMARY
+                - =Env.APPROVER_FALLBACK
+              payload:
+                subject: ="Deployment request for " & User.DisplayName
+                message: =System.LastMessage.Text
+              onApproved:
+                - kind: InvokeAzureAgent
+                  id: execute_plan
+                  displayName: Execute deployment plan
+                  agent:
+                    name: =Env.FOUNDRY_AGENT_DEPLOYMENT
+                  input:
+                    messages: =System.LastMessage.Text
+              onRejected:
+                - kind: SendActivity
+                  id: notify_rejection
+                  activity: "Deployment request rejected. Please adjust your plan."
+        - id: default_path
+          displayName: No approval needed
+          condition: =true
+          actions:
+            - kind: SendActivity
+              id: auto_ack
+              activity: "Logged message without approval requirements."

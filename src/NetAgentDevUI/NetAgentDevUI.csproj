@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NetAgentDevUI</RootNamespace>
+
+    <!-- Package metadata -->
+    <PackageId>NetAgentDevUI</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>TykoTech</Authors>
+    <Description>Drop-in developer UI for Microsoft Agent Framework (Microsoft.Agents.AI) hosts. Adds a streaming chat playground for your registered AIAgents with two lines: services.AddAgentDevUI() and app.MapAgentDevUI("/dev-ui"). The Vue SPA is embedded in the package; no separate frontend deployment needed.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>agents;ai;microsoft-agent-framework;devui;dashboard;signalr</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Doc comments are kept for the load-bearing surface; don't warn on every trivial member. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- Abstractions only: hosts bring their own concrete Microsoft.Agents.AI / agent implementations. -->
+    <PackageReference Include="Microsoft.Agents.AI.Abstractions" Version="1.13.0" />
+  </ItemGroup>
+
+  <!-- The built SPA (frontend/dist) is embedded into the assembly when present. Resource names are
+       normalized at runtime, so the Windows-style %(RecursiveDir) separators are fine. -->
+  <ItemGroup Condition="Exists('..\..\frontend\dist\index.html')">
+    <EmbeddedResource Include="..\..\frontend\dist\**\*" LogicalName="devui/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="WarnMissingDevUiAssets" BeforeTargets="BeforeBuild" Condition="!Exists('..\..\frontend\dist\index.html')">
+    <Warning Text="frontend/dist/index.html not found — the Agent Dev UI SPA will NOT be embedded in this build. Run: pnpm -C frontend install &amp;&amp; pnpm -C frontend build, then rebuild. API endpoints still work; the UI route returns setup guidance." />
+  </Target>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

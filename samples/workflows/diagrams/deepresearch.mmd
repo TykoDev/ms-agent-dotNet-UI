@@ -1,0 +1,12 @@
+graph TD
+  Request[[User Request]] --> Plan[Draft multi-agent plan]
+  Plan --> Analyst[Analyst Agent]
+  Plan --> Researcher[Research Agent]
+  Plan --> Coder[Coder Agent]
+  Analyst --> Findings[Analyst Findings]
+  Researcher --> Notes[Research Notes]
+  Coder --> Code[Code Snippets]
+  Findings --> Synthesis[Synthesize Response]
+  Notes --> Synthesis
+  Code --> Synthesis
+  Synthesis --> Reply[[Final Reply]]

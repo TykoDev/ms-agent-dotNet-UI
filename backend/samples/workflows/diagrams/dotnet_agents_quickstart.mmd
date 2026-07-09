@@ -1,0 +1,9 @@
+flowchart LR
+  Objective((Objective)) --> Planner[AgentPlanner]
+  Planner -->|Plan| Executor[AgentExecutor]
+  Executor --> Analyst[Analyst Step]
+  Executor --> Writer[Writer Step]
+  Analyst --> Output1[Emit findings]
+  Writer --> Output2[Emit summary]
+  Output1 --> Transcript[(Console Output)]
+  Output2 --> Transcript

@@ -1,0 +1,65 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+publish/
+*.nupkg
+*.snupkg
+*.binlog
+
+# Test and coverage output
+TestResults/
+[Tt]est[Rr]esult*/
+coverage/
+coverage-*/
+*.coverage
+*.coveragexml
+BenchmarkDotNet.Artifacts/
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/coverage/
+frontend/.vite/
+*.tsbuildinfo
+
+# Logs and temporary files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Local environment and secrets
+.env
+.env*
+**/.env
+**/.env*
+!**/.env.example
+appsettings.*.json
+!appsettings.json
+!**/appsettings.json
+!**/appsettings.Development.Example.json
+.fake
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Tooling scratch space
+skillset-saves/

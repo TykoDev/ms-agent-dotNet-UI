@@ -1,0 +1,9 @@
+{
+  "id": "agent_running",
+  "name": "Agent Quickstart",
+  "description": "Baseline agent run loop sample demonstrating basic message handling.",
+  "metadata": {
+    "source": "sample",
+    "type": "function"
+  }
+}

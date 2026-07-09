@@ -1,0 +1,7 @@
+graph LR
+  Hub((Coordinator)) --> Search[Search Task]
+  Hub --> Analytics[Analytics Task]
+  Hub --> Summary[Summary Task]
+  Search --> Results((Outputs))
+  Analytics --> Results
+  Summary --> Results

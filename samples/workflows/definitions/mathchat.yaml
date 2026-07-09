@@ -1,0 +1,45 @@
+# Math assistant workflow with calculator support
+kind: Workflow
+metadata:
+  title: Math Chat Tutor
+  owner: analytics-team
+trigger:
+  kind: OnConversationStart
+  id: workflow_mathchat
+  actions:
+    - kind: SetVariable
+      id: capture_question
+      variable: Local.Question
+      value: =System.LastMessage.Text
+    - kind: InvokeAzureAgent
+      id: interpret
+      displayName: Understand question intent
+      agent:
+        name: =Env.FOUNDRY_AGENT_ANALYST
+      input:
+        messages: =Local.Question
+        additionalInstructions: |
+          Extract the concrete math problem to solve and express it as JSON with a "problem" field.
+      output:
+        autoSend: false
+        messages: Local.Interpreted
+    - kind: InvokeFunctionTool
+      id: calculator
+      displayName: Solve using calculator
+      function: =Env.FUNCTION_CALCULATOR
+      input:
+        expression: =Last(Local.Interpreted).Text
+      output:
+        variable: Local.Result
+    - kind: InvokeAzureAgent
+      id: explain
+      displayName: Explain solution
+      agent:
+        name: =Env.FOUNDRY_AGENT_TEACHER
+      input:
+        messages: |
+          Provide a short explanation of how to solve the following problem and its answer:
+          PROBLEM JSON: {Last(Local.Interpreted).Text}
+          CALCULATOR RESULT: {Local.Result}
+      output:
+        autoSend: true

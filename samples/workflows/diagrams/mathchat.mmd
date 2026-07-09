@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant User
+  participant Interpreter
+  participant Calculator
+  participant Teacher
+  User->>Interpreter: Ask math question
+  Interpreter-->>Calculator: Provide structured problem
+  Calculator-->>Interpreter: Numeric result
+  Interpreter->>Teacher: Context + result
+  Teacher-->>User: Guided explanation

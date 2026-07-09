@@ -1,0 +1,11 @@
+# pnpm project settings (single package, not a monorepo).
+#
+# allowBuilds: core-js (pulled in by feather-icons) ships a postinstall funding
+# banner the app does not need, so its build script is not run.
+allowBuilds:
+  core-js: false
+#
+# minimumReleaseAge is pnpm's supply-chain delay (enabled by default in pnpm 11).
+# vite@8.1.4 was published recently enough to trip it, so it is explicitly allowed.
+minimumReleaseAgeExclude:
+  - vite@8.1.4

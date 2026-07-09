@@ -1,0 +1,9 @@
+{
+  "id": "agent_multiturnconversation",
+  "name": "Multi-turn Conversation",
+  "description": "Conversation state management with memory across turns.",
+  "metadata": {
+    "source": "sample",
+    "type": "function"
+  }
+}

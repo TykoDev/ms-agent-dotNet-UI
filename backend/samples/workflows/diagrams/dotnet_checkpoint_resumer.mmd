@@ -1,0 +1,10 @@
+graph TD
+  Start((Start)) --> Checkpoint{Checkpoint exists?}
+  Checkpoint -- No --> Init[Initialise checkpoint]
+  Checkpoint -- Yes --> Resume[Resume from saved step]
+  Init --> Loop[Execute step]
+  Resume --> Loop
+  Loop --> Save[Persist checkpoint]
+  Save --> Decision{More steps?}
+  Decision -- Yes --> Loop
+  Decision -- No --> Complete((Complete))

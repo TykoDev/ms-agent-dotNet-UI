@@ -1,0 +1,9 @@
+{
+  "id": "agent_usingfunctiontools",
+  "name": "Function Tools Integration",
+  "description": "Demonstrates calling registered tools from the agent workflow.",
+  "metadata": {
+    "source": "sample",
+    "type": "function"
+  }
+}

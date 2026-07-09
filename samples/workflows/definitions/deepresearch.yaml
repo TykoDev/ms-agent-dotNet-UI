@@ -1,0 +1,93 @@
+# Deep research orchestrator for coordinating multiple specialists
+kind: Workflow
+metadata:
+  title: Deep Research Orchestrator
+  owner: research-team
+trigger:
+  kind: OnConversationStart
+  id: workflow_deepresearch
+  actions:
+    - kind: SetVariable
+      id: capture_request
+      displayName: Capture request
+      variable: Local.Request
+      value: =System.LastMessage.Text
+    - kind: SendActivity
+      id: acknowledge
+      activity: "Kicking off a multi-agent research plan."
+    - kind: InvokeAzureAgent
+      id: plan
+      displayName: Draft research plan
+      agent:
+        name: =Env.FOUNDRY_AGENT_RESEARCHMANAGER
+      input:
+        messages: =Local.Request
+        additionalInstructions: |
+          Produce a three step plan referencing the Analyst, Researcher, and Coder specialists.
+          Highlight which agent should execute each task.
+      output:
+        autoSend: false
+        messages: Local.Plan
+    - kind: ForEach
+      id: execute_specialists
+      collection: =Local.Plan
+      alias: Step
+      actions:
+        - kind: ConditionGroup
+          id: choose_agent
+          conditions:
+            - id: analyst_path
+              displayName: Analyst step
+              condition: =Contains(ToLower(Step.Text), "analyst")
+              actions:
+                - kind: InvokeAzureAgent
+                  id: analyst
+                  displayName: Run analyst
+                  agent:
+                    name: =Env.FOUNDRY_AGENT_RESEARCHANALYST
+                  input:
+                    messages: =Local.Request
+                  output:
+                    autoSend: false
+                    messages: Local.AnalystFindings
+            - id: researcher_path
+              displayName: Researcher step
+              condition: =Contains(ToLower(Step.Text), "research")
+              actions:
+                - kind: InvokeAzureAgent
+                  id: researcher
+                  displayName: Run researcher
+                  agent:
+                    name: =Env.FOUNDRY_AGENT_RESEARCHWEB
+                  input:
+                    messages: =Step.Text
+                  output:
+                    autoSend: false
+                    messages: Local.ResearchNotes
+            - id: coder_path
+              displayName: Coder step
+              condition: =Contains(ToLower(Step.Text), "code")
+              actions:
+                - kind: InvokeAzureAgent
+                  id: coder
+                  displayName: Run coder
+                  agent:
+                    name: =Env.FOUNDRY_AGENT_RESEARCHCODER
+                  input:
+                    messages: =Step.Text
+                  output:
+                    autoSend: false
+                    messages: Local.CodeSnippets
+    - kind: InvokeAzureAgent
+      id: synthesize
+      displayName: Synthesize response
+      agent:
+        name: =Env.FOUNDRY_AGENT_RESEARCHMANAGER
+      input:
+        messages: |
+          Compose a concise update using:
+          ANALYST FINDINGS: {Join(Local.AnalystFindings, "\n")}
+          RESEARCH NOTES: {Join(Local.ResearchNotes, "\n")}
+          CODE SNIPPETS: {Join(Local.CodeSnippets, "\n")}
+      output:
+        autoSend: true

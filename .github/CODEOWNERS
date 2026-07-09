@@ -1,0 +1,32 @@
+# CODEOWNERS — reviewers automatically requested on PRs touching these paths.
+# Order matters: the last matching pattern wins.
+
+# Default owner for everything
+*                   @TykoDev
+
+# Backend (ASP.NET Core API, services, models — standalone dev app)
+/backend/           @TykoDev
+
+# Frontend (Vue 3 SPA — dev-served standalone, embedded into the NuGet package)
+/frontend/          @TykoDev
+
+# NuGet middleware package (public API surface — drop-in for MAF hosts)
+/src/NetAgentDevUI/ @TykoDev
+
+# Samples (MinimalMafHost reference host + sample data)
+/samples/           @TykoDev
+
+# CLI quickstart
+/Program.cs         @TykoDev
+/AgentQuickstartCli.csproj  @TykoDev
+
+# Documentation & community health files
+/docs/              @TykoDev
+/user-guide/        @TykoDev
+/.github/           @TykoDev
+/README.md          @TykoDev
+/AGENTS.md          @TykoDev
+/CHANGELOG.md       @TykoDev
+/CONTRIBUTING.md    @TykoDev
+/CONDUCT.md         @TykoDev
+/SECURITY.md        @TykoDev
